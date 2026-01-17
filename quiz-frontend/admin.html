@@ -1,0 +1,77 @@
+<!-- admin.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Админ-панель</h1>
+        
+        <div class="nav">
+            <a href="index.html" class="btn">На главную</a>
+            <button onclick="logout()" class="btn btn-danger" id="logout-btn" style="display: none;">
+                Выйти
+            </button>
+        </div>
+
+        <!-- Форма входа -->
+        <div id="login-section" class="card">
+            <h2>🔐 Вход в админ-панель</h2>
+            <div class="form-group">
+                <label>Пароль:</label>
+                <input type="password" id="admin-password" placeholder="Введите пароль">
+            </div>
+            <button onclick="login()" class="btn btn-success">Войти</button>
+            <!-- <p style="margin-top: 15px; color: #666;">
+                Подсказка: пароль по умолчанию: <code>admin123</code>
+            </p> -->
+        </div>
+
+        <!-- Контент админ-панели (скрыт до входа) -->
+        <div id="admin-content" style="display: none;">
+            <!-- Управление тестами -->
+            <div class="card fade-in">
+                <h2>📋 Управление тестами</h2>
+                <div id="admin-tests-list">
+                    <!-- Список тестов будет здесь -->
+                </div>
+                <div id="admin-loading">Загрузка тестов...</div>
+                <div id="admin-error" style="display: none; color: red;"></div>
+            </div>
+
+            <!-- Статистика и результаты -->
+            <div class="card fade-in">
+                <h2>📊 Статистика и результаты</h2>
+                <div id="results-container">
+                    <!-- Результаты будут здесь -->
+                </div>
+                <div id="results-loading">Загрузка результатов...</div>
+                <div id="results-error" style="display: none; color: red;"></div>
+            </div>
+
+            <!-- Быстрые действия -->
+            <div class="card fade-in">
+                <h2>⚡ Быстрые действия</h2>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <button onclick="refreshData()" class="btn">
+                        🔄 Обновить данные
+                    </button>
+                    <button onclick="exportResults()" class="btn btn-success">
+                        📥 Экспорт результатов
+                    </button>
+                    <a href="create.html" class="btn">
+                        📝 Создать новый тест
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

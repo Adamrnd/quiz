@@ -1,0 +1,93 @@
+<!-- create.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создание теста</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Создание нового теста</h1>
+        
+        <div class="nav">
+            <a href="index.html" class="btn">На главную</a>
+            <button onclick="saveTest()" class="btn btn-success">
+                💾 Сохранить тест
+            </button>
+        </div>
+
+        <div class="card fade-in">
+            <h2>Основная информация</h2>
+            <div class="form-group">
+                <label for="test-title">Название теста:</label>
+                <input type="text" id="test-title" placeholder="Введите название теста" 
+                       maxlength="100" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="time-limit">Ограничение по времени (в минутах):</label>
+                <input type="number" id="time-limit" min="1" max="60" value="5">
+                <small style="color: #666;">0 = без ограничения времени</small>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Вопросы теста</h2>
+            <div id="questions-container">
+                <!-- Вопросы будут добавляться динамически -->
+            </div>
+            
+            <div style="text-align: center; margin: 30px 0;">
+                <button onclick="addQuestion()" class="btn" style="font-size: 18px; padding: 15px 30px;">
+                    ➕ Добавить вопрос
+                </button>
+            </div>
+            
+            <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-top: 20px;">
+                <h3 style="color: #667eea;">📋 Советы по созданию теста:</h3>
+                <ul style="margin-top: 10px; color: #666;">
+                    <li>Добавьте минимум 3 вопроса для интересного теста</li>
+                    <li>В каждом вопросе должно быть от 2 до 5 вариантов ответа</li>
+                    <li>Отметьте правильный ответ для каждого вопроса</li>
+                    <li>Не делайте тест слишком длинным (оптимально 10-15 вопросов)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card" style="text-align: center;">
+            <button onclick="saveTest()" class="btn btn-success" 
+                    style="padding: 15px 40px; font-size: 20px; font-weight: bold;">
+                🚀 Опубликовать тест
+            </button>
+            <p style="margin-top: 15px; color: #666;">
+                После сохранения вы сможете поделиться ссылкой на тест с друзьями
+            </p>
+        </div>
+
+        <div id="success-modal" style="display: none; position: fixed; top: 0; left: 0; 
+             width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; 
+             justify-content: center; align-items: center;">
+            <div class="card" style="max-width: 500px; text-align: center;">
+                <h2>🎉 Тест успешно создан!</h2>
+                <div style="font-size: 48px; margin: 20px 0; color: #4CAF50;">
+                    ✅
+                </div>
+                <p id="success-message" style="font-size: 18px; margin: 20px 0;"></p>
+                <div style="margin-top: 30px;">
+                    <button onclick="goToTest()" class="btn btn-success">
+                        Перейти к тесту
+                    </button>
+                    <button onclick="goToHome()" class="btn" style="margin-left: 10px;">
+                        На главную
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/create.js"></script>
+</body>
+</html>

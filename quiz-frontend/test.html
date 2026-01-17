@@ -1,0 +1,75 @@
+<!-- test.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Прохождение теста</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="timer" id="timer">00:00</div>
+    
+    <div class="container">
+        <h1 id="test-title">Тест</h1>
+        
+        <div class="nav">
+            <a href="index.html" class="btn">На главную</a>
+            <button onclick="submitTest()" class="btn btn-success" id="submit-btn">
+                Завершить тест
+            </button>
+        </div>
+
+        <div class="card">
+            <h2>Введите ваше имя</h2>
+            <div class="form-group">
+                <input type="text" id="username" placeholder="Введите ваше имя" 
+                       maxlength="50" style="font-size: 18px; padding: 15px;">
+            </div>
+        </div>
+
+        <div id="questions-container" class="card">
+            <h2>Вопросы</h2>
+            <div id="questions-list">
+                <!-- Вопросы будут загружены через JS -->
+            </div>
+            <div id="loading">Загрузка теста...</div>
+            <div id="error" style="display: none; color: red;"></div>
+        </div>
+
+        <div class="card" style="text-align: center;">
+            <button onclick="submitTest()" class="btn btn-success" id="submit-btn-bottom" 
+                    style="padding: 15px 40px; font-size: 18px;">
+                📤 Отправить ответы
+            </button>
+            <p style="margin-top: 15px; color: #666;">
+                После отправки вы увидите ваш результат и сможете перейти к таблице лидеров
+            </p>
+        </div>
+    </div>
+
+    <div id="result-modal" style="display: none; position: fixed; top: 0; left: 0; 
+         width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; 
+         justify-content: center; align-items: center;">
+        <div class="card" style="max-width: 500px; text-align: center;">
+            <h2 id="result-title">Результат</h2>
+            <div style="font-size: 48px; margin: 20px 0; color: #667eea;">
+                🎉
+            </div>
+            <h3 id="result-score">0/0</h3>
+            <p id="result-message"></p>
+            <div style="margin-top: 30px;">
+                <button onclick="goToLeaderboard()" class="btn btn-success">
+                    Таблица лидеров
+                </button>
+                <button onclick="closeResult()" class="btn" style="margin-left: 10px;">
+                    На главную
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/test.js"></script>
+</body>
+</html>

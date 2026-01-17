@@ -1,0 +1,95 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Platform - Главная</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Стиль для скрытой кнопки админки */
+        .secret-admin-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+            opacity: 0.3;
+            transition: opacity 0.3s;
+            font-size: 24px;
+            z-index: 1000;
+        }
+        
+        .secret-admin-btn:hover {
+            opacity: 1;
+        }
+        
+        /* Скрываем обычную кнопку админки из навигации */
+        .admin-btn {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Секретная кнопка админки (только для разработчика) -->
+     <div class="adminbutton">
+    <button class="secret-admin-btn" onclick="goToAdmin()" title="Секретная админ-панель">
+        ⚙️
+    </button>
+    </div>
+    <div class="container">
+        <h1>🎯 Платформа Квизов</h1>
+        
+        <div class="nav">
+            <a href="index.html" class="btn">Главная</a>
+            <a href="create.html" class="btn btn-success">Создать тест</a>
+            <!-- Обычная кнопка админки скрыта -->
+            <a href="admin.html" class="btn btn-secondary admin-btn">Админ-панель</a>
+        </div>
+
+        <div class="card">
+            <h2>Доступные тесты</h2>
+            <div id="tests-container" class="tests-list">
+                <!-- Тесты будут загружены через JS -->
+            </div>
+            <div id="loading" class="loading">Загрузка тестов...</div>
+            <div id="error" class="error" style="display: none; color: red;"></div>
+        </div>
+
+        <div class="card">
+            <h2>Как это работает?</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                <div style="text-align: center;">
+                    <h3 style="color: #667eea;">🎮 Пройти тест</h3>
+                    <p>Выберите тест из списка и проверьте свои знания. На каждый тест дается ограниченное время!</p>
+                </div>
+                <div style="text-align: center;">
+                    <h3 style="color: #4CAF50;">📝 Создать тест</h3>
+                    <p>Создайте свой собственный тест с вопросами и ответами. Поделитесь им с друзьями!</p>
+                </div>
+                <div style="text-align: center;">
+                    <h3 style="color: #f5576c;">🏆 Таблица лидеров</h3>
+                    <p>Соревнуйтесь с другими участниками и займите первое место в рейтинге!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/index.js"></script>
+    <script>
+        // Функция для перехода в админку
+        function goToAdmin() {
+            // Можно добавить дополнительную проверку
+            if (confirm("Вы действительно хотите перейти в админ-панель?")) {
+                window.location.href = "admin.html";
+            }
+        }
+    </script>
+
+
+
+</body>
+</html>
